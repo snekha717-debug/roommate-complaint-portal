@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Roommate Complaint Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #ff5f6d;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #f25fff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #e84a5f;
+        }
+
+        .complaint {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid #ff5f6d;
+        }
+
+        .category {
+            font-weight: bold;
+            color: #555;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: #ddd;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🏠 Roommate Complaint Portal</h1>
+    <p>Because talking to your roommate never works😄</p>
+</header>
+
+<div class="container">
+    <h2>Submit a Complaint</h2>
+
+    <input type="text" id="name" placeholder="Your Name (or type Anonymous)">
+
+    <select id="category">
+        <option value="Food Thief 🍕">Food Thief 🍕</option>
+        <option value="Messy Roommate 🧦">Messy Roommate 🧦</option>
+        <option value="Loud Calls 📞">Loud Calls 📞</option>
+        <option value="Charger Stealer 🔌">Charger Stealer 🔌</option>
+        <option value="Oversleeper ⏰">Oversleeper ⏰</option>
+    </select>
+
+    <textarea id="complaintText" rows="4" placeholder="Write your complaint..."></textarea>
+
+    <button onclick="addComplaint()">Submit Complaint</button>
+</div>
+
+<div class="container">
+    <h2>📢 Complaints Board</h2>
+    <div id="complaints"></div>
+</div>
+
+<footer>
+    <p>⚠️ This website is for fun only. No roommates were harmed.</p>
+</footer>
+
+<script>
+    function addComplaint() {
+        let name = document.getElementById("name").value;
+        let category = document.getElementById("category").value;
+        let text = document.getElementById("complaintText").value;
+
+        if (text === "") {
+            alert("Please write a complaint!");
+            return;
+        }
+
+        if (name === "") {
+            name = "Anonymous";
+        }
+
+        let complaintDiv = document.createElement("div");
+        complaintDiv.className = "complaint";
+
+        complaintDiv.innerHTML = `
+            <p class="category">${category}</p>
+            <p>${text}</p>
+            <p><i>— ${name}</i></p>
+        `;
+
+        document.getElementById("complaints").prepend(complaintDiv);
+
+        document.getElementById("name").value = "";
+        document.getElementById("complaintText").value = "";
+    }
+</script>
+
+</body>
+</html>
